@@ -5,6 +5,7 @@ import { Mail } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
+  Linking,
   Pressable,
   StyleSheet,
   View,
@@ -35,6 +36,7 @@ import { AppleLogo, GoogleLogo } from "../components/icons/BrandIcons";
 import { ReelBoardIcon } from "../components/icons/TabIcons";
 import { MoviePoster } from "../components/MoviePoster";
 import { Wordmark } from "../components/Wordmark";
+import { legalUrl } from "../config/links";
 import { t } from "../i18n";
 import { loadWallMovies } from "../services/movieData";
 import {
@@ -356,6 +358,19 @@ export const WelcomeScreen = () => {
               {t("Have an account?")} <Text style={styles.signInStrong}>{t("Sign in")}</Text>
             </Text>
           </Pressable>
+          {/* Signing up is agreeing to the terms (and the privacy policy):
+              said plainly, both a tap away. */}
+          <Text style={styles.legal}>
+            {t("By continuing, you agree to the")}{" "}
+            <Text style={styles.legalLink} onPress={() => Linking.openURL(legalUrl("terms"))} accessibilityRole="link">
+              {t("Terms of use")}
+            </Text>{" "}
+            {t("and the")}{" "}
+            <Text style={styles.legalLink} onPress={() => Linking.openURL(legalUrl("privacy"))} accessibilityRole="link">
+              {t("Privacy policy")}
+            </Text>
+            .
+          </Text>
         </Animated.View>
       </View>
 
@@ -507,6 +522,16 @@ const createStyles = (colors) =>
     signInStrong: {
       fontFamily: fonts.bold,
       color: colors.textPrimary,
+    },
+    legal: {
+      ...typography.caption,
+      color: colors.textMuted,
+      textAlign: "center",
+      paddingHorizontal: spacing.md,
+    },
+    legalLink: {
+      color: colors.textSecondary,
+      textDecorationLine: "underline",
     },
     pressed: {
       opacity: 0.8,

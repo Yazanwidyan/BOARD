@@ -20,11 +20,15 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AppNavigator } from "./src/navigation/AppNavigator";
 import { syncLayoutDirection } from "./src/i18n";
+import { startCrashReporting } from "./src/services/crashes";
 import { queryClient } from "./src/services/queryClient";
 import { useLanguageStore } from "./src/store/languageStore";
 import { useColors } from "./src/theme/useColors";
 
 SplashScreen.preventAutoHideAsync();
+
+// Crashes reach Sentry once the build has its DSN (services/crashes).
+startCrashReporting();
 
 export default function App() {
   const colors = useColors();

@@ -3,14 +3,17 @@ import {
   Bell,
   ChevronRight,
   Download,
+  FileText,
   Gem,
   Info,
+  LifeBuoy,
   Languages,
   LogOut,
   Moon,
   Palette,
   Share2,
   ShieldCheck,
+  Shield,
   SlidersHorizontal,
   Smartphone,
   Sun,
@@ -20,6 +23,7 @@ import { useEffect, useState } from "react";
 import {
   Alert,
   Image,
+  Linking,
   Pressable,
   Share,
   StyleSheet,
@@ -58,6 +62,7 @@ import { useLanguageStore } from "../store/languageStore";
 import { useIsPro } from "../utils/pro";
 import { changeLanguage, t, useIsRTL } from "../i18n";
 import { shape, spacing } from "../theme/spacing";
+import { legalUrl } from "../config/links";
 import { typography } from "../theme/typography";
 import { useColors } from "../theme/useColors";
 
@@ -262,6 +267,9 @@ export const SettingsScreen = ({ navigation }) => {
               )
             }
           />
+          <SettingsRow Icon={LifeBuoy} label={t("Support")} onPress={() => Linking.openURL(legalUrl("support"))} />
+          <SettingsRow Icon={Shield} label={t("Privacy policy")} onPress={() => Linking.openURL(legalUrl("privacy"))} />
+          <SettingsRow Icon={FileText} label={t("Terms of use")} onPress={() => Linking.openURL(legalUrl("terms"))} />
         </SettingsGroup>
 
         {/* The account: its details and deleting it are on the Account

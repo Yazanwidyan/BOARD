@@ -1807,6 +1807,13 @@ const ar = {
   "Add a friend by @handle": "أضف صديقًا باسم المستخدم @",
   "Add your first friend": "أضف أول صديق",
   "Type their @handle above — or invite them and they'll find you by yours.": "اكتب اسم المستخدم @ في الأعلى — أو أرسل دعوة وسيجدونك باسمك.",
+
+  // ---- Legal ----
+  "Support": "الدعم",
+  "Privacy policy": "سياسة الخصوصية",
+  "Terms of use": "شروط الاستخدام",
+  "By continuing, you agree to the": "بالمتابعة، أنت توافق على",
+  "and the": "و",
 };
 
 export default ar;
