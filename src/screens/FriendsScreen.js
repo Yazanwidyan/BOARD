@@ -10,7 +10,7 @@ import {
   Users,
   X,
 } from "lucide-react-native";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Image,
   Pressable,
@@ -87,6 +87,15 @@ export const FriendsScreen = ({ navigation, route }) => {
   } = useFriends();
   const [query, setQuery] = useState("");
   const [sending, setSending] = useState(false);
+  // Opened to add someone ("Add friends"), or with no friends yet: the
+  // field is ready to type a handle in.
+  const field = useRef(null);
+  const wantsToAdd = !!route?.params?.add;
+  useEffect(() => {
+    if (!wantsToAdd && !(loaded && friendList.length === 0)) return undefined;
+    const timer = setTimeout(() => field.current?.focus(), 350);
+    return () => clearTimeout(timer);
+  }, [wantsToAdd, loaded, friendList.length]);
   const [tab, setTab] = useState(
     route?.params?.tab ?? (incoming.length > 0 ? "requests" : "friends"),
   );
@@ -162,9 +171,10 @@ export const FriendsScreen = ({ navigation, route }) => {
       <View style={styles.searchBand}>
         <Search size={18} color={colors.textMuted} strokeWidth={2} />
         <TextInput
+          ref={field}
           value={query}
           onChangeText={setQuery}
-          placeholder={t("Find a friend or add @handle")}
+          placeholder={friendList.length === 0 ? t("Add a friend by @handle") : t("Find a friend or add @handle")}
           placeholderTextColor={colors.textMuted}
           autoCapitalize="none"
           autoCorrect={false}
@@ -248,8 +258,8 @@ export const FriendsScreen = ({ navigation, route }) => {
       {loaded && friends.length === 0 && !needle && (
         <EmptyState
           Icon={Users}
-          title={t("No friends yet")}
-          subtitle={t("Share your handle — once they add you, you can compare tiers and see what they're watching.")}
+          title={t("Add your first friend")}
+          subtitle={t("Type their @handle above — or invite them and they'll find you by yours.")}
           actionLabel={t("Invite a friend")}
           onAction={invite}
         />

@@ -1789,8 +1789,6 @@ const ar = {
   "Exact tier": "فئة دقيقة",
 
   // ---- My Ten ----
-  "Your first S is still out there": "أول S لك لم يأتِ بعد",
-  "No S yet": "لا يوجد S بعد",
   "My Ten · {count}/10": "أفلامي العشرة · {count}/10",
   "Their Ten · {count}/10": "أفلام العشرة · {count}/10",
   "Only S films get in.": "لا يدخلها إلا فيلم S.",
@@ -1803,6 +1801,12 @@ const ar = {
   "{title} is your new S. Tap the film it replaces.": "{title} هو S الجديد لديك. اضغط على الفيلم الذي سيحلّ محلّه.",
   "Keep it outside the Ten": "أبقِه خارج العشرة",
   "The one you swap out stays S.": "الفيلم الذي تستبدله يبقى في S.",
+  "Tier films S and your top four show here.": "صنّف أفلامًا في الفئة S وستظهر أفضل أربعة هنا.",
+
+  // ---- Adding friends ----
+  "Add a friend by @handle": "أضف صديقًا باسم المستخدم @",
+  "Add your first friend": "أضف أول صديق",
+  "Type their @handle above — or invite them and they'll find you by yours.": "اكتب اسم المستخدم @ في الأعلى — أو أرسل دعوة وسيجدونك باسمك.",
 };
 
 export default ar;

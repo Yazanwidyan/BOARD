@@ -189,6 +189,8 @@ export const NotificationsScreen = ({ navigation }) => {
             Icon={Bell}
             title={t("You're all caught up")}
             subtitle={t("Friend requests, the morning question and news from friends show up here.")}
+            actionLabel={t("Add friends")}
+            onAction={() => navigation.navigate("Friends", { add: true })}
           />
         )}
       </Animated.ScrollView>
